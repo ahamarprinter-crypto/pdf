@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="static/css/report.css">
+  <title>{{ title }}</title>
+</head>
+<body>
+  <header class="header">
+    <img src="{{ logo_path }}" class="logo" alt="Logo"/>
+    <div class="org">
+      <h1>{{ org_name }}</h1>
+      <p class="meta">{{ report_subtitle }}</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="cover">
+      <h2>{{ cover_title }}</h2>
+      <p>{{ cover_desc }}</p>
+    </section>
+
+    <nav class="toc">
+      <h3>Table of Contents</h3>
+      <ol>
+        {% for item in toc %}
+          <li>{{ item }}</li>
+        {% endfor %}
+      </ol>
+    </nav>
+
+    <article class="content">
+      {% for section in sections %}
+        <h2>{{ section.title }}</h2>
+        <p>{{ section.body }}</p>
+        {% if section.table %}
+          <table class="data-table">
+            <thead>
+              <tr>{% for h in section.table.headers %}<th>{{ h }}</th>{% endfor %}</tr>
+            </thead>
+            <tbody>
+              {% for row in section.table.rows %}
+                <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endif %}
+      {% endfor %}
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>Generated on: {{ generated_on }}</span>
+    <span class="page">Page <span class="pageNumber"></span></span>
+  </footer>
+</body>
+</html>
